@@ -1,0 +1,30 @@
+@font-face{font-family:Archivo;src:url(assets/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--encre:#24141A;--prune:#2B1322;--creme:#F9E8CC;--terre:#E8622F;--marge:clamp(1.1rem,3.4vw,3.4rem)}
+*,::before,::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:var(--prune)}
+body{margin:0;background:var(--prune);color:var(--encre);font:500 1.0625rem/1.45 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit}canvas,img{display:block}
+:focus-visible{outline:3px solid var(--creme);outline-offset:3px;box-shadow:0 0 0 7px var(--encre)}
+.saut{position:fixed;z-index:9;left:1rem;top:-6rem;padding:.8rem 1.2rem;background:var(--encre);color:var(--creme)}.saut:focus{top:1rem}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:.6rem 1.35rem;border:2.5px solid var(--encre);border-radius:.55rem .7rem .6rem .75rem;background:var(--creme);color:var(--encre);font-weight:750;text-decoration:none;box-shadow:0 4px 0 var(--encre);transition:translate .12s,box-shadow .12s}
+@media(hover:hover){.btn:hover{translate:0 2px;box-shadow:0 2px 0 var(--encre)}}.btn:active{translate:0 4px;box-shadow:0 0 0 var(--encre)}
+.tete{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:clamp(.7rem,1.5vw,1.2rem) var(--marge);pointer-events:none}.tete>*{pointer-events:auto}
+.marque{padding:.35rem .7rem .4rem;margin-left:-.7rem;border-radius:.5rem;background:var(--encre);color:var(--creme);font-weight:800;font-stretch:110%;line-height:1.1;text-decoration:none}.marque span{display:block;font-weight:500;font-stretch:100%;font-size:.86em}
+.tete .btn{min-height:2.75rem;padding:.4rem 1.05rem}
+.piece .tenu{position:relative}.piece h1{font-weight:800;font-stretch:125%;line-height:.94;letter-spacing:-.02em}.piece h1 span{display:block}
+
+.texte{color:#170910}.texte p{font-weight:650;font-size:clamp(1.125rem,1.45vw,1.5rem);line-height:1.4;text-wrap:pretty}.texte ul{margin:.85rem 0 1.2rem;font-weight:800;font-size:clamp(1.125rem,1.45vw,1.5rem);line-height:1.45}
+.guide{display:none}
+.avec3d .acheve,html:not(.avec3d) .debut{display:none}.poster img{width:100%;height:100%;object-fit:cover}
+/* avec la 3D */
+.avec3d .piece{height:520vh;height:520lvh}.avec3d .tenu{position:sticky;top:0;height:100vh;height:100lvh;overflow:clip;background:#C98A73}
+.avec3d .poster,.avec3d canvas{position:absolute;inset:0;width:100%;height:100%}.avec3d canvas{opacity:0;transition:opacity .45s;touch-action:pan-y}.pret canvas{opacity:1}
+.avec3d h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.avec3d .texte{position:absolute;top:0;left:0;opacity:0;transform-origin:0 0;visibility:hidden}.avec3d .texte.la{visibility:visible}.avec3d .texte:focus-within{visibility:visible}
+.avec3d .texte:not(.la){visibility:visible;pointer-events:none}
+.avec3d .guide{display:block;position:absolute;left:50%;bottom:calc(100lvh - 100svh + 1.6rem);translate:-50% 0;padding:.5rem .95rem .55rem;border-radius:.6rem;background:var(--encre);color:var(--creme);font-weight:650;white-space:nowrap;transition:opacity .3s;opacity:0}.pret .guide{opacity:1}.commence .guide{opacity:0}
+/* sans la 3D : une image et le même texte */
+html:not(.avec3d) canvas{display:none}html:not(.avec3d) .tenu{display:grid;grid-template-columns:1fr;background:var(--terre)}html:not(.avec3d) .acheve{height:min(62svh,40rem)}html:not(.avec3d) .acheve img{object-position:50% 100%}
+html:not(.avec3d) .mots{padding:clamp(1.6rem,4vw,3.4rem) var(--marge) clamp(2.4rem,5vw,4rem)}html:not(.avec3d) h1{color:var(--encre);font-size:clamp(2.6rem,8vw,6.5rem);margin-bottom:1.3rem}html:not(.avec3d) .texte{max-width:34rem}
+.fin{padding:clamp(3.5rem,9vw,7rem) var(--marge);color:var(--creme)}.fin h2{font-weight:800;font-stretch:115%;font-size:clamp(2rem,5vw,4.2rem);line-height:1;letter-spacing:-.02em}.fin p{margin:1.2rem 0 1.8rem;max-width:36rem}
+.court .texte :is(p,ul){font-size:.95rem;line-height:1.3}.court .texte ul{margin:.45rem 0 .7rem}.court .texte .btn{min-height:2.6rem;padding:.3rem 1rem}
+@media(max-width:23.5em){.marque{font-size:.86rem;padding-inline:.55rem;margin-left:-.45rem}.tete .btn{font-size:.95rem;padding-inline:.75rem}}
